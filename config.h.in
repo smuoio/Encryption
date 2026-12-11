@@ -1,0 +1,2 @@
+#define Encryption_VERSION_MAJOR @Encryption_VERSION_MAJOR@
+#define Encryption_VERSION_MINOR @Encryption_VERSION_MINOR@
