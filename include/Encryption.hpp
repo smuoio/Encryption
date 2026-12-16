@@ -11,6 +11,17 @@
 #include <fstream>
 #include <iostream>
 
+namespace _sign
+{
+	typedef struct
+	{
+		std::string hash;
+		std::string newhash;
+		std::string extension;
+	}t_sign_data;
+};
+extern _sign::t_sign_data sign_data;
+
 
 // singleton class!!!!
 class sign
@@ -27,7 +38,7 @@ public:
 		std::cout<<" get instance "<<std::endl;
 		return instance;
 	}
-	void checkhash(std::string& hash, const EVP_MD *md, std::string& newhash);
+	void checkhash(std::string& hash, const EVP_MD *md, std::string& newhash, const char* extension);
 
 };
 

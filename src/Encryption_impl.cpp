@@ -8,6 +8,7 @@
 #include "Encryption.hpp"
 
 namespace fs = std::filesystem;
+_sign::t_sign_data sign_data;
 
 std::ifstream sign::findfile(const std::string& extension)
 {
@@ -48,7 +49,7 @@ bool sign::readhash(std::string& hash)
 	return(lret);
 }
 
-void sign::checkhash(std::string& hash, const EVP_MD *md, std::string& newhash)
+void sign::checkhash(std::string& hash, const EVP_MD *md, std::string& newhash, const char* extension)
 {
 	//
 	//std::string tmphash;
@@ -56,7 +57,8 @@ void sign::checkhash(std::string& hash, const EVP_MD *md, std::string& newhash)
 		std::cout << "hash = "<<hash<<std::endl;
 	//std::cout<<"hash by file ="<<shash<<std::endl;
 	//find file to upload
-	const std::string extension = ".txt";
+	//const std::string extension = ".txt";
+	std::cout<<extension<<std::endl;
 	auto file = findfile(extension);
 
 	//std::ifstream file ("example.txt", std::ios::binary);
