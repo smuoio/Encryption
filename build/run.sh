@@ -1,4 +1,4 @@
 #!/bin/bash
 # run.sh
-./Encryption
+./Encryption ".txt"
 echo "Exit code: $?"
