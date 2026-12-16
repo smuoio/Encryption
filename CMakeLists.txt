@@ -13,4 +13,24 @@ target_link_libraries(Encryption PRIVATE OpenSSL::Crypto)
 configure_file(config.h.in config.h)
 
 # Include the configuration header in the build
+#target_include_directories(${PROJECT_NAME} PUBLIC "${PROJECT_BINARY_DIR}")
+
+# Include the configuration header in the build
+target_include_directories(
+    Encryption
+    
+    PRIVATE ${PROJECT_SOURCE_DIR}/include
+    PRIVATE ${PROJECT_SOURCE_DIR}/src
+    
+)
+
 target_include_directories(${PROJECT_NAME} PUBLIC "${PROJECT_BINARY_DIR}")
+
+target_sources(
+Encryption
+#header files
+PRIVATE ${PROJECT_SOURCE_DIR}/include/Encryption.hpp
+#source files
+PRIVATE ${PROJECT_SOURCE_DIR}/src/Encryption_impl.cpp
+
+)
